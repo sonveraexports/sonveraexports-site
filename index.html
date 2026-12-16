@@ -39,6 +39,108 @@ footer{background:#0c2d23;color:#dbe5de;padding:42px 0 28px}.foot{display:flex;j
 </style>
 </head>
 <body>
+<!-- Sonvera Exports Welcome Curtain -->
+<style>
+  #namaste-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .curtain-panel {
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(135deg, #0d2b1d 0%, #163f2a 100%);
+    transition: transform 1.1s cubic-bezier(0.77, 0, 0.175, 1);
+  }
+  .curtain-content {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    font-family: 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    padding: 20px;
+    transition: opacity 0.45s ease;
+  }
+  .curtain-flag {
+    width: 64px;
+    height: auto;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    animation: fadeUp 0.7s ease forwards;
+  }
+  .curtain-title {
+    font-family: 'Manrope', 'Segoe UI', sans-serif;
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    margin: 0 0 8px;
+    color: #f4e4c1;
+    animation: fadeUp 0.85s ease forwards;
+  }
+  .curtain-sub {
+    font-size: clamp(13px, 2.2vw, 16px);
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0;
+    animation: fadeUp 1s ease forwards;
+  }
+  #namaste-overlay.open .curtain-left {
+    transform: translateX(-100%);
+  }
+  #namaste-overlay.open .curtain-right {
+    transform: translateX(100%);
+  }
+  #namaste-overlay.open .curtain-content {
+    opacity: 0;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+
+<div id="namaste-overlay" aria-hidden="true">
+  <div class="curtain-panel curtain-left"></div>
+  <div class="curtain-panel curtain-right"></div>
+  <div class="curtain-content">
+    <svg class="curtain-flag" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+      <rect width="900" height="200" fill="#FF9933"/>
+      <rect y="200" width="900" height="200" fill="#FFFFFF"/>
+      <rect y="400" width="900" height="200" fill="#138808"/>
+      <circle cx="450" cy="300" r="60" fill="none" stroke="#000080" stroke-width="10"/>
+      <circle cx="450" cy="300" r="12" fill="#000080"/>
+    </svg>
+    <div class="curtain-title">Namaste from India</div>
+    <p class="curtain-sub">Welcome to Sonvera Exports</p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const overlay = document.getElementById('namaste-overlay');
+    if (sessionStorage.getItem('sonvera_welcomed')) {
+      overlay.remove();
+      return;
+    }
+    sessionStorage.setItem('sonvera_welcomed', '1');
+    setTimeout(() => {
+      overlay.classList.add('open');
+      setTimeout(() => overlay.remove(), 1200);
+    }, 3500);
+  })();
+</script>
+<!-- End Welcome Curtain -->
 <header><div class="wrap nav">
 <a class="brand" href="#home"><img src="assets/sonvera-logo.jpg" alt="Sonvera Exports LLP logo"></a>
 <button class="menu" aria-label="Open menu" onclick="document.querySelector('.links').classList.toggle('open')">☰</button>
