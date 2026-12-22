@@ -36,6 +36,15 @@ footer{background:#0c2d23;color:#dbe5de;padding:42px 0 28px}.foot{display:flex;j
 .wa-float{position:fixed;left:20px;bottom:20px;z-index:9999;background:#1f8b4c;color:#fff;padding:12px 18px;border-radius:50px;font:700 13px "DM Sans",sans-serif;box-shadow:0 8px 24px rgba(12,45,35,.32);display:inline-flex;align-items:center;gap:8px;transition:transform .2s,background .2s}.wa-float:hover{background:#186f3c;transform:translateY(-2px)}
 @media(max-width:860px){.links{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:20px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.links.open{display:flex}.menu{display:block}.navcta{display:none}.aboutgrid,.capgrid,.contactgrid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.qualitygrid,.termsgrid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.hero{padding:75px 0}.aboutphoto{height:300px}.foot{flex-direction:column}.brand img{width:175px}.wa-float{left:14px;bottom:16px;padding:11px 15px;font-size:12px}}
 .galwrap{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:stretch}.videocard{background:#0c2d23;border-radius:8px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}.videocard video{width:100%;height:390px;object-fit:cover;display:block;background:#000}.videocap{padding:12px 14px;color:#e3ece5;font-size:12px;line-height:1.45}.videocap b{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}@media(max-width:860px){.galwrap{grid-template-columns:1fr}.videocard video{height:360px}}
+
+.cropband{background:linear-gradient(110deg,rgba(12,45,35,.93),rgba(23,71,52,.90)),url('assets/growbags-open.jpg') center/cover;color:#fff;padding:64px 0}
+.cropgrid{display:grid;grid-template-columns:1.05fr 1.6fr;gap:36px;align-items:center}
+.cropgrid h2{font:800 clamp(26px,3.6vw,38px)/1.15 Manrope,sans-serif;margin:10px 0 12px;color:#fff}
+.cropgrid p{color:#dce7df;margin:0 0 20px;font-size:15px}
+.cropitems{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;text-align:center}
+.cropitem img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.85);box-shadow:0 6px 18px rgba(0,0,0,.22);display:block;margin-bottom:8px}
+.cropitem span{display:block;font-size:12px;font-weight:700;color:#fff;line-height:1.25}
+@media(max-width:860px){.cropgrid{grid-template-columns:1fr}.cropitems{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -267,6 +276,22 @@ footer{background:#0c2d23;color:#dbe5de;padding:42px 0 28px}.foot{display:flex;j
 <div class="specnote"><strong>Crop-Led Customization Note:</strong> Because EC levels, buffering, cocopeat-to-chip ratios, slab dimensions, and planting/drip hole spacing depend on your specific crop and irrigation setup, we confirm exact technical parameters and share batch-specific lab reports / COA prior to order confirmation.</div>
 </div></section>
 
+<section class="cropband" id="crops"><div class="wrap cropgrid">
+  <div>
+    <div class="eyebrow">Tailored Solutions For Every Crop</div>
+    <h2>From greenhouses to open fields &amp; rooftop gardens.</h2>
+    <p>We align EC, pH, coco-chip blends, slab sizes, and grow bag GSM to match your exact crop and cultivation setup.</p>
+    <a class="btn light" href="#contact">Discuss Your Crop Spec ↗</a>
+  </div>
+  <div class="cropitems">
+    <div class="cropitem"><img src="assets/growbags-slabs.jpg" alt="Vegetables and greenhouse crops"><span>Vegetables</span></div>
+    <div class="cropitem"><img src="assets/growbags-open.jpg" alt="Fruits and berries cultivation"><span>Fruits &amp; Berries</span></div>
+    <div class="cropitem"><img src="assets/growbags-material.jpg" alt="Hydroponics growing media"><span>Hydroponics</span></div>
+    <div class="cropitem"><img src="assets/vermicompost-1.jpg" alt="Commercial nurseries and organic farming"><span>Nurseries</span></div>
+    <div class="cropitem"><img src="assets/hdpe-grow-bags.jpg" alt="Rooftop and terrace gardening" style="background:#fff"><span>Rooftop &amp; Home</span></div>
+  </div>
+</div></section>
+
 <section><div class="wrap"><div class="sectionhead"><div class="kicker">Product &amp; Process Gallery</div><h2>Product visuals from our sourcing network.</h2><p>Photographs illustrate product formats, palletization, and supplier-side processing. Specific availability and specifications are confirmed during enquiry.</p></div>
 <div class="galwrap">
 <div class="videocard">
@@ -367,6 +392,8 @@ footer{background:#0c2d23;color:#dbe5de;padding:42px 0 28px}.foot{display:flex;j
     <option value="Other Port (Specify in Requirement below)">Other Port (Specify in Requirement below)</option>
   </optgroup>
 </select>
+<label for="crop">Crop / Application</label><input id="crop" name="crop_application" placeholder="e.g., Tomato, Cucumber, Blueberry, Nursery, Vermicomposting">
+<label for="qty">Estimated Quantity</label><input id="qty" name="estimated_quantity" placeholder="e.g., 1×20ft FCL, 1×40ft HC, 20 MT, or 500 Grow Bags">
 <label for="message">Requirement &amp; Specifications *</label><textarea id="message" name="requirement" required placeholder="Mention crop, EC/pH grade, bag dimensions, hole config, quantity (20ft/40ft HC), Incoterms (FOB/CIF), or custom port"></textarea>
 <button class="btn" type="submit">Submit Enquiry</button><p class="enquiry-status" role="status"></p>
 </form></div></div></section>
